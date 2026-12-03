@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Свидания">
+<meta name="theme-color" content="#0f1117">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ff6b9d'/><stop offset='1' stop-color='%23c44569'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(%23g)'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='white'>💕</text></svg>">
+<title>Идеи для свиданий</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg-grad: radial-gradient(ellipse at top, #1f1528 0%, #0f1117 55%);
+    --card: rgba(255,255,255,0.045);
+    --card-solid: #1a1520;
+    --card2: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #f0f2f8;
+    --text-soft: #b8bdd0;
+    --muted: #7a8099;
+    --accent: #ff6b9d;
+    --accent2: #c44569;
+    --accent-grad: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+    --accent-soft: rgba(255,107,157,0.16);
+    --success: #34e0a1;
+    --success-soft: rgba(52,224,161,0.14);
+    --danger: #ff6b8a;
+    --danger-soft: rgba(255,107,138,0.14);
+    --warning: #ffc857;
+    --warning-soft: rgba(255,200,87,0.14);
+    --radius: 20px;
+    --radius-sm: 14px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.35);
+    --shadow-glow: 0 8px 40px rgba(255,107,157,0.25);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+  html, body { height: 100%; overscroll-behavior: none; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    background: var(--bg); background-image: var(--bg-grad); background-attachment: fixed;
+    color: var(--text); padding: 20px; padding-bottom: 110px; min-height: 100vh;
+    -webkit-font-smoothing: antialiased; letter-spacing: 0.1px;
+    -webkit-user-select: none; user-select: none;
+  }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.6px; margin-bottom: 4px; background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  .card { background: var(--card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--text-soft); }
+
+  .hero-card { background: linear-gradient(135deg, rgba(255,107,157,0.18) 0%, rgba(196,69,105,0.10) 100%); border: 1px solid rgba(255,107,157,0.35); box-shadow: var(--shadow-glow); text-align: center; padding: 28px 18px; }
+  .hero-emoji { font-size: 56px; margin-bottom: 8px; display: block; }
+  .hero-name { font-size: 24px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .hero-desc { font-size: 14px; color: var(--text-soft); line-height: 1.5; margin-bottom: 16px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 18px; }
+  .meta-tag { background: rgba(255,255,255,0.08); padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; color: var(--text-soft); }
+
+  .btn { width: 100%; padding: 15px; font-size: 15px; border-radius: var(--radius-sm); border: none; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-pink { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 20px rgba(255,107,157,0.35); }
+  .btn-pink:active { transform: scale(0.98); box-shadow: 0 2px 10px rgba(255,107,157,0.25); }
+  .btn-outline { background: transparent; border: 1px solid var(--border-strong); color: var(--text-soft); }
+  .btn-outline:active { background: var(--card2); }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { flex: 1; }
+
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15,17,23,0.85); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; padding: 10px 0; padding-bottom: max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border-strong); z-index: 100; }
+  .nav-item { flex: 1; text-align: center; font-size: 9px; color: var(--muted); cursor: pointer; font-weight: 600; letter-spacing: 0.2px; transition: color 0.2s; }
+  .nav-item.active { color: var(--accent); }
+  .nav-icon { font-size: 20px; display: block; margin-bottom: 3px; transition: transform 0.2s; }
+  .nav-item.active .nav-icon { transform: scale(1.15); }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; font-size: 14px; }
+
+  .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-chip { padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border-strong); background: rgba(255,255,255,0.04); color: var(--text-soft); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+  .filter-chip.active { background: var(--accent-grad); color: #fff; border-color: transparent; box-shadow: 0 2px 12px rgba(255,107,157,0.35); }
+
+  .idea-card { background: var(--card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; }
+  .idea-card:active { transform: scale(0.98); background: rgba(255,255,255,0.07); }
+  .idea-card.tried { opacity: 0.6; border-color: rgba(52,224,161,0.3); }
+  .idea-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .idea-name { font-size: 16px; font-weight: 700; flex: 1; }
+  .idea-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .idea-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .idea-fav { background: transparent; border: none; font-size: 20px; cursor: pointer; padding: 4px; }
+
+  .badge-budget { background: var(--success-soft); color: var(--success); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-block; }
+  .badge-mood { background: var(--warning-soft); color: var(--warning); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-block; }
+  .badge-weather { background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-block; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(5,6,10,0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: flex-end; z-index: 200; opacity: 0; transition: opacity 0.25s ease; }
+  .modal-bg.show { display: flex; opacity: 1; }
+  .modal { background: var(--card-solid); width: 100%; border-radius: 24px 24px 0 0; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); max-height: 85vh; overflow-y: auto; animation: slideUp 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); border-top: 1px solid var(--border-strong); }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .modal-header h2 { font-size: 20px; font-weight: 700; }
+  .close-btn { background: rgba(255,255,255,0.08); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+  input, select, textarea { width: 100%; padding: 14px; font-size: 15px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: rgba(0,0,0,0.25); color: var(--text); margin-bottom: 10px; transition: all 0.2s; -webkit-user-select: text; user-select: text; font-family: inherit; }
+  input::placeholder, textarea::placeholder { color: #5a6077; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: rgba(0,0,0,0.35); box-shadow: 0 0 0 3px var(--accent-soft); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .settings-field { margin-bottom: 12px; }
+  .settings-field label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; font-weight: 600; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .stat-cell { text-align: center; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); padding: 10px 4px; border: 1px solid var(--border); }
+  .stat-cell .sl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+  .stat-cell .sv { font-size: 20px; font-weight: 800; margin-top: 3px; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div id="section-random" class="section active">
+  <h1>Идеи для свиданий</h1>
+  <p class="subtitle">Генератор романтики 💕</p>
+
+  <div class="card hero-card" id="randomCard">
+    <span class="hero-emoji" id="randomEmoji">🎲</span>
+    <div class="hero-name" id="randomName">Нажми кнопку</div>
+    <div class="hero-desc" id="randomDesc">Я подберу идею для вашего свидания</div>
+    <div class="hero-meta" id="randomMeta"></div>
+    <button class="btn btn-pink" onclick="generateRandom()">🎲 Случайная идея</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Статистика</div>
+    <div class="stats-grid">
+      <div class="stat-cell"><div class="sl">Всего идей</div><div class="sv" id="statTotal">0</div></div>
+      <div class="stat-cell"><div class="sl">Попробовали</div><div class="sv" id="statTried">0</div></div>
+      <div class="stat-cell"><div class="sl">В избранном</div><div class="sv" id="statFav">0</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="section-ideas" class="section">
+  <h1>Все идеи</h1>
+  <p class="subtitle">База идей для свиданий</p>
+
+  <div class="filters" id="filtersContainer"></div>
+
+  <div id="ideasList"></div>
+</div>
+
+<div id="section-favorites" class="section">
+  <h1>Избранное</h1>
+  <p class="subtitle">Твои любимые идеи</p>
+  <div id="favoritesList"></div>
+</div>
+
+<div id="section-history" class="section">
+  <h1>История</h1>
+  <p class="subtitle">Что уже попробовали</p>
+  <div id="historyList"></div>
+</div>
+
+<div id="section-add" class="section">
+  <h1>Добавить идею</h1>
+  <p class="subtitle">Своя идея для свидания</p>
+
+  <div class="card">
+    <div class="settings-field"><label>Название</label><input type="text" id="addName" placeholder="Например: Пикник в парке"></div>
+    <div class="settings-field"><label>Описание</label><textarea id="addDesc" placeholder="Кратко опиши идею"></textarea></div>
+    <div class="settings-field"><label>Бюджет</label>
+      <select id="addBudget">
+        <option value="free">Бесплатно</option>
+        <option value="low">До 1000₽</option>
+        <option value="medium">1000-3000₽</option>
+        <option value="high">3000+₽</option>
+      </select>
+    </div>
+    <div class="settings-field"><label>Настроение</label>
+      <select id="addMood">
+        <option value="romantic">Романтика</option>
+        <option value="active">Активно</option>
+        <option value="lazy">Лениво</option>
+        <option value="fun">Весело</option>
+        <option value="creative">Творчески</option>
+      </select>
+    </div>
+    <div class="settings-field"><label>Погода</label>
+      <select id="addWeather">
+        <option value="any">Любая</option>
+        <option value="sunny">Солнечно</option>
+        <option value="rainy">Дождь</option>
+        <option value="cold">Холодно</option>
+      </select>
+    </div>
+    <button class="btn btn-pink" onclick="addIdea()">Добавить</button>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="switchTab('random', this)"><span class="nav-icon">🎲</span>Случайно</div>
+  <div class="nav-item" onclick="switchTab('ideas', this)"><span class="nav-icon">💡</span>Идеи</div>
+  <div class="nav-item" onclick="switchTab('favorites', this)"><span class="nav-icon">❤️</span>Избранное</div>
+  <div class="nav-item" onclick="switchTab('history', this)"><span class="nav-icon">✓</span>История</div>
+  <div class="nav-item" onclick="switchTab('add', this)"><span class="nav-icon">+</span>Добавить</div>
+</div>
+
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Детали</h2>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* ========== ЗАЩИТНЫЕ ХЕЛПЕРЫ ========== */
+function $(id) { return document.getElementById(id); }
+function setText(id, txt) { const el = $(id); if (el) el.textContent = txt; }
+function setHTML(id, html) { const el = $(id); if (el) el.innerHTML = html; }
+function addClass(id, cls) { const el = $(id); if (el) el.classList.add(cls); }
+
+/* ========== БАЗА ИДЕЙ ========== */
+const IDEAS_DB = [
+  { id:1, name:'Пикник в парке', desc:'Возьми плед, фрукты, бутерброды и найди красивое место в парке', budget:'low', mood:'romantic', weather:'sunny', emoji:'🧺' },
+  { id:2, name:'Приготовить ужин вместе', desc:'Выберите рецепт и готовьте вдвоём — это сближает', budget:'medium', mood:'creative', weather:'any', emoji:'👨‍🍳' },
+  { id:3, name:'Прогулка на закате', desc:'Найдите красивое место с видом и встречайте закат', budget:'free', mood:'romantic', weather:'sunny', emoji:'🌅' },
+  { id:4, name:'Кино дома', desc:'Выберите фильм, попкорн, плед и обнимашки', budget:'low', mood:'lazy', weather:'any', emoji:'🎬' },
+  { id:5, name:'Настольные игры', desc:'Доставай игры и играйте до упаду', budget:'free', mood:'fun', weather:'any', emoji:'🎲' },
+  { id:6, name:'Прогулка на велосипедах', desc:'Арендуйте велосипеды и катайтесь по городу', budget:'low', mood:'active', weather:'sunny', emoji:'🚴' },
+  { id:7, name:'Мастер-класс по рисованию', desc:'Запишитесь на совместный мастер-класс', budget:'medium', mood:'creative', weather:'any', emoji:'🎨' },
+  { id:8, name:'Свидание в книжном', desc:'Гуляйте по книжному, выбирайте друг другу книги', budget:'low', mood:'lazy', weather:'any', emoji:'📚' },
+  { id:9, name:'Каток', desc:'Зимой — на каток, возьмитесь за руки', budget:'low', mood:'active', weather:'cold', emoji:'⛸' },
+  { id:10, name:'Пикник на крыше', desc:'Найдите безопасную крышу с видом на город', budget:'low', mood:'romantic', weather:'sunny', emoji:'🏙' },
+  { id:11, name:'Спа-день дома', desc:'Маски, ванна, массаж — расслабляйтесь вместе', budget:'medium', mood:'lazy', weather:'any', emoji:'🛁' },
+  { id:12, name:'Квест-комната', desc:'Пройдите квест вдвоём — проверьте командную работу', budget:'medium', mood:'fun', weather:'any', emoji:'🔐' },
+  { id:13, name:'Фотопрогулка', desc:'Возьмите камеру и фотографируйте друг друга', budget:'free', mood:'creative', weather:'sunny', emoji:'📷' },
+  { id:14, name:'Звёзды', desc:'Найдите тёмное место и смотрите на звёзды', budget:'free', mood:'romantic', weather:'sunny', emoji:'⭐' },
+  { id:15, name:'Концерт', desc:'Найдите бесплатный или недорогой концерт', budget:'medium', mood:'fun', weather:'any', emoji:'🎵' },
+  { id:16, name:'Урок танцев', desc:'Запишитесь на пробный урок танцев', budget:'medium', mood:'active', weather:'any', emoji:'💃' },
+  { id:17, name:'Завтрак в постель', desc:'Приготовьте завтрак и принесите в постель', budget:'low', mood:'romantic', weather:'any', emoji:'🥐' },
+  { id:18, name:'Прогулка с собаками', desc:'Возьмите собак (своих или друзей) и гуляйте', budget:'free', mood:'active', weather:'sunny', emoji:'🐕' },
+  { id:19, name:'Вечер воспоминаний', desc:'Смотрите старые фото и видео, вспоминайте', budget:'free', mood:'romantic', weather:'any', emoji:'📸' },
+  { id:20, name:'Кулинарный челлендж', desc:'Готовьте одно блюдо на скорость или креатив', budget:'medium', mood:'fun', weather:'any', emoji:'🏆' },
+  { id:21, name:'Поход в музей', desc:'Найдите интересный музей или выставку', budget:'medium', mood:'creative', weather:'any', emoji:'🏛' },
+  { id:22, name:'Караоке', desc:'Пойте любимые песни вдвоём', budget:'medium', mood:'fun', weather:'any', emoji:'🎤' },
+  { id:23, name:'Построить шалаш', desc:'Постройте шалаш из одеял и смотрите кино внутри', budget:'free', mood:'lazy', weather:'any', emoji:'🏕' },
+  { id:24, name:'Написать письмо', desc:'Напишите друг другу письма и прочитайте вслух', budget:'free', mood:'romantic', weather:'any', emoji:'💌' },
+  { id:25, name:'Йога вдвоём', desc:'Найдите видео йоги для пар и занимайтесь', budget:'free', mood:'active', weather:'any', emoji:'🧘' },
+  { id:26, name:'Свидание в кофейне', desc:'Найдите уютную кофейню и болтайте часами', budget:'low', mood:'lazy', weather:'rainy', emoji:'☕' },
+  { id:27, name:'Лепка из глины', desc:'Запишитесь на гончарный мастер-класс', budget:'medium', mood:'creative', weather:'any', emoji:'🏺' },
+  { id:28, name:'Прогулка под дождём', desc:'Возьмите зонты и гуляйте под дождём', budget:'free', mood:'romantic', weather:'rainy', emoji:'☔' },
+  { id:29, name:'Ночь настолок', desc:'Устройте турнир по настольным играм', budget:'free', mood:'fun', weather:'any', emoji:'🎯' },
+  { id:30, name:'Совместная тренировка', desc:'Потренируйтесь вместе — бег, зал, йога', budget:'free', mood:'active', weather:'any', emoji:'💪' },
+  { id:31, name:'Вечер без телефонов', desc:'Отложите телефоны и проводите время вместе', budget:'free', mood:'romantic', weather:'any', emoji:'📵' },
+  { id:32, name:'Приготовить коктейли', desc:'Найдите рецепты коктейлей и смешивайте', budget:'medium', mood:'fun', weather:'any', emoji:'🍹' },
+  { id:33, name:'Посадить растение', desc:'Купите растение и ухаживайте вместе', budget:'low', mood:'creative', weather:'any', emoji:'🌱' },
+  { id:34, name:'Свидание в библиотеке', desc:'Тихое место для чтения и общения', budget:'free', mood:'lazy', weather:'any', emoji:'📖' },
+  { id:35, name:'Катание на лошадях', desc:'Найдите конный клуб и покатайтесь', budget:'high', mood:'romantic', weather:'sunny', emoji:'🐴' },
+  { id:36, name:'Вечер планирования', desc:'Планируйте отпуск или мечты вместе', budget:'free', mood:'creative', weather:'any', emoji:'✈' },
+  { id:37, name:'Свидание в зоопарке', desc:'Гуляйте и наблюдайте за животными', budget:'medium', mood:'fun', weather:'sunny', emoji:'🦁' },
+  { id:38, name:'Массаж', desc:'Научитесь делать массаж и расслабляйте друг друга', budget:'free', mood:'romantic', weather:'any', emoji:'💆' },
+  { id:39, name:'Вечер вопросов', desc:'Задавайте друг другу глубокие вопросы', budget:'free', mood:'romantic', weather:'any', emoji:'💭' },
+  { id:40, name:'Прогулка на лодке', desc:'Арендуйте лодку и катайтесь по воде', budget:'medium', mood:'romantic', weather:'sunny', emoji:'⛵' },
+  { id:41, name:'Свидание в антикафе', desc:'Играйте в игры и пейте чай', budget:'low', mood:'lazy', weather:'any', emoji:'🎮' },
+  { id:42, name:'Фотосессия', desc:'Устройте фотосессию друг для друга', budget:'free', mood:'creative', weather:'sunny', emoji:'📷' },
+  { id:43, name:'Вечер памяти', desc:'Посетите места, где были ваши первые свидания', budget:'low', mood:'romantic', weather:'any', emoji:'💕' },
+  { id:44, name:'Совместная готовка десерта', desc:'Приготовьте торт или пирожные', budget:'medium', mood:'creative', weather:'any', emoji:'🎂' },
+  { id:45, name:'Прогулка по крышам', desc:'Найдите безопасный маршрут по крышам', budget:'free', mood:'active', weather:'sunny', emoji:'🏙' },
+  { id:46, name:'Вечер фильмов', desc:'Смотрите фильмы по очереди — каждый выбирает свой', budget:'low', mood:'lazy', weather:'any', emoji:'🎬' },
+  { id:47, name:'Свидание в планетарии', desc:'Смотрите на звёзды в планетарии', budget:'medium', mood:'romantic', weather:'any', emoji:'🌌' },
+  { id:48, name:'Танцы на кухне', desc:'Включите музыку и танцуйте на кухне', budget:'free', mood:'fun', weather:'any', emoji:'🕺' },
+  { id:49, name:'Пикник в лесу', desc:'Найдите лес и устройте пикник', budget:'low', mood:'romantic', weather:'sunny', emoji:'🌲' },
+  { id:50, name:'Вечер благодарности', desc:'Расскажите, за что благодарны друг другу', budget:'free', mood:'romantic', weather:'any', emoji:'🙏' },
+];
+
+/* ========== СОСТОЯНИЕ ========== */
+let ideas = JSON.parse(localStorage.getItem('date_ideas')) || IDEAS_DB;
+let favorites = JSON.parse(localStorage.getItem('date_favorites')) || [];
+let tried = JSON.parse(localStorage.getItem('date_tried')) || [];
+let customIdeas = JSON.parse(localStorage.getItem('date_custom')) || [];
+let currentFilters = { budget: null, mood: null, weather: null };
+
+/* ========== УТИЛИТЫ ========== */
+const BUDGET_LABELS = { free: 'Бесплатно', low: 'До 1000₽', medium: '1000-3000₽', high: '3000+₽' };
+const MOOD_LABELS = { romantic: 'Романтика', active: 'Активно', lazy: 'Лениво', fun: 'Весело', creative: 'Творчески' };
+const WEATHER_LABELS = { any: 'Любая', sunny: 'Солнечно', rainy: 'Дождь', cold: 'Холодно' };
+const BUDGET_COLORS = { free: 'var(--success)', low: 'var(--accent)', medium: 'var(--warning)', high: 'var(--danger)' };
+
+function saveAll() {
+  localStorage.setItem('date_ideas', JSON.stringify(ideas));
+  localStorage.setItem('date_favorites', JSON.stringify(favorites));
+  localStorage.setItem('date_tried', JSON.stringify(tried));
+  localStorage.setItem('date_custom', JSON.stringify(customIdeas));
+}
+
+/* ========== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ========== */
+function switchTab(tab, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const sec = $('section-' + tab);
+  if (sec) sec.classList.add('active');
+  if (el) el.classList.add('active');
+  
+  if (tab === 'random') updateStats();
+  if (tab === 'ideas') renderIdeas();
+  if (tab === 'favorites') renderFavorites();
+  if (tab === 'history') renderHistory();
+}
+
+/* ========== ГЕНЕРАТОР ========== */
+function generateRandom() {
+  const allIdeas = [...ideas, ...customIdeas];
+  const filtered = allIdeas.filter(idea => {
+    if (currentFilters.budget && idea.budget !== currentFilters.budget) return false;
+    if (currentFilters.mood && idea.mood !== currentFilters.mood) return false;
+    if (currentFilters.weather && idea.weather !== currentFilters.weather && idea.weather !== 'any') return false;
+    return true;
+  });
+  
+  if (filtered.length === 0) {
+    setText('randomEmoji', '😕');
+    setText('randomName', 'Ничего не найдено');
+    setText('randomDesc', 'Попробуй изменить фильтры');
+    setHTML('randomMeta', '');
+    return;
+  }
+  
+  const idea = filtered[Math.floor(Math.random() * filtered.length)];
+  setText('randomEmoji', idea.emoji);
+  setText('randomName', idea.name);
+  setText('randomDesc', idea.desc);
+  setHTML('randomMeta', `
+    <span class="meta-tag" style="color:${BUDGET_COLORS[idea.budget]}">${BUDGET_LABELS[idea.budget]}</span>
+    <span class="meta-tag">${MOOD_LABELS[idea.mood]}</span>
+    <span class="meta-tag">${WEATHER_LABELS[idea.weather]}</span>
+  `);
+}
+
+/* ========== СТАТИСТИКА ========== */
+function updateStats() {
+  const allIdeas = [...ideas, ...customIdeas];
+  setText('statTotal', allIdeas.length);
+  setText('statTried', tried.length);
+  setText('statFav', favorites.length);
+}
+
+/* ========== РЕНДЕР ИДЕЙ ========== */
+function renderFilters() {
+  const container = $('filtersContainer');
+  if (!container) return;
+  
+  const budgets = Object.keys(BUDGET_LABELS);
+  const moods = Object.keys(MOOD_LABELS);
+  const weathers = Object.keys(WEATHER_LABELS);
+  
+  let html = '<div class="filter-chip" onclick="clearFilters()">Все</div>';
+  
+  budgets.forEach(b => {
+    html += `<div class="filter-chip ${currentFilters.budget === b ? 'active' : ''}" onclick="setFilter('budget','${b}')">${BUDGET_LABELS[b]}</div>`;
+  });
+  moods.forEach(m => {
+    html += `<div class="filter-chip ${currentFilters.mood === m ? 'active' : ''}" onclick="setFilter('mood','${m}')">${MOOD_LABELS[m]}</div>`;
+  });
+  weathers.forEach(w => {
+    html += `<div class="filter-chip ${currentFilters.weather === w ? 'active' : ''}" onclick="setFilter('weather','${w}')">${WEATHER_LABELS[w]}</div>`;
+  });
+  
+  setHTML('filtersContainer', html);
+}
+
+function setFilter(type, value) {
+  currentFilters[type] = currentFilters[type] === value ? null : value;
+  renderFilters();
+  renderIdeas();
+}
+
+function clearFilters() {
+  currentFilters = { budget: null, mood: null, weather: null };
+  renderFilters();
+  renderIdeas();
+}
+
+function renderIdeas() {
+  renderFilters();
+  const list = $('ideasList');
+  if (!list) return;
+  
+  const allIdeas = [...ideas, ...customIdeas];
+  const filtered = allIdeas.filter(idea => {
+    if (currentFilters.budget && idea.budget !== currentFilters.budget) return false;
+    if (currentFilters.mood && idea.mood !== currentFilters.mood) return false;
+    if (currentFilters.weather && idea.weather !== currentFilters.weather && idea.weather !== 'any') return false;
+    return true;
+  });
+  
+  if (filtered.length === 0) {
+    setHTML('ideasList', '<div class="empty">Ничего не найдено</div>');
+    return;
+  }
+  
+  setHTML('ideasList', filtered.map(idea => {
+    const isFav = favorites.includes(idea.id);
+    const isTried = tried.includes(idea.id);
+    return `
+      <div class="idea-card ${isTried ? 'tried' : ''}" onclick="showIdeaDetails(${idea.id})">
+        <div class="idea-head">
+          <div class="idea-name">${idea.emoji} ${idea.name}</div>
+          <button class="idea-fav" onclick="event.stopPropagation();toggleFav(${idea.id})">${isFav ? '❤️' : '🤍'}</button>
+        </div>
+        <div class="idea-desc">${idea.desc}</div>
+        <div class="idea-meta">
+          <span class="badge-budget" style="color:${BUDGET_COLORS[idea.budget]}">${BUDGET_LABELS[idea.budget]}</span>
+          <span class="badge-mood">${MOOD_LABELS[idea.mood]}</span>
+          <span class="badge-weather">${WEATHER_LABELS[idea.weather]}</span>
+        </div>
+      </div>
+    `;
+  }).join(''));
+}
+
+/* ========== ИЗБРАННОЕ ========== */
+function toggleFav(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(x => x !== id);
+  } else {
+    favorites.push(id);
+  }
+  saveAll();
+  renderIdeas();
+  renderFavorites();
+}
+
+function renderFavorites() {
+  const list = $('favoritesList');
+  if (!list) return;
+  
+  const allIdeas = [...ideas, ...customIdeas];
+  const favIdeas = allIdeas.filter(idea => favorites.includes(idea.id));
+  
+  if (favIdeas.length === 0) {
+    setHTML('favoritesList', '<div class="empty">Пока пусто — добавь идеи в избранное</div>');
+    return;
+  }
+  
+  setHTML('favoritesList', favIdeas.map(idea => `
+    <div class="idea-card" onclick="showIdeaDetails(${idea.id})">
+      <div class="idea-head">
+        <div class="idea-name">${idea.emoji} ${idea.name}</div>
+        <button class="idea-fav" onclick="event.stopPropagation();toggleFav(${idea.id})">❤️</button>
+      </div>
+      <div class="idea-desc">${idea.desc}</div>
+      <div class="idea-meta">
+        <span class="badge-budget" style="color:${BUDGET_COLORS[idea.budget]}">${BUDGET_LABELS[idea.budget]}</span>
+        <span class="badge-mood">${MOOD_LABELS[idea.mood]}</span>
+      </div>
+    </div>
+  `).join(''));
+}
+
+/* ========== ИСТОРИЯ ========== */
+function markTried(id) {
+  if (!tried.includes(id)) {
+    tried.push(id);
+    saveAll();
+    renderHistory();
+    updateStats();
+  }
+}
+
+function removeFromTried(id) {
+  tried = tried.filter(x => x !== id);
+  saveAll();
+  renderHistory();
+  updateStats();
+}
+
+function renderHistory() {
+  const list = $('historyList');
+  if (!list) return;
+  
+  const allIdeas = [...ideas, ...customIdeas];
+  const triedIdeas = allIdeas.filter(idea => tried.includes(idea.id));
+  
+  if (triedIdeas.length === 0) {
+    setHTML('historyList', '<div class="empty">Пока ничего не пробовали</div>');
+    return;
+  }
+  
+  setHTML('historyList', triedIdeas.map(idea => `
+    <div class="idea-card tried">
+      <div class="idea-head">
+        <div class="idea-name">${idea.emoji} ${idea.name}</div>
+        <button class="btn-icon" onclick="removeFromTried(${idea.id})" style="width:36px;height:36px;font-size:14px;">✕</button>
+      </div>
+      <div class="idea-desc">${idea.desc}</div>
+    </div>
+  `).join(''));
+}
+
+/* ========== ДЕТАЛИ ========== */
+function showIdeaDetails(id) {
+  const allIdeas = [...ideas, ...customIdeas];
+  const idea = allIdeas.find(x => x.id === id);
+  if (!idea) return;
+  
+  setText('modalTitle', idea.name);
+  const isTried = tried.includes(id);
+  setHTML('modalContent', `
+    <div style="text-align:center; font-size:64px; margin-bottom:16px;">${idea.emoji}</div>
+    <div style="font-size:15px; color:var(--text-soft); line-height:1.6; margin-bottom:20px;">${idea.desc}</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
+      <span class="badge-budget" style="color:${BUDGET_COLORS[idea.budget]}">${BUDGET_LABELS[idea.budget]}</span>
+      <span class="badge-mood">${MOOD_LABELS[idea.mood]}</span>
+      <span class="badge-weather">${WEATHER_LABELS[idea.weather]}</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-pink" onclick="markTried(${id});closeModal();">✓ Пробовали</button>
+      <button class="btn btn-outline" onclick="toggleFav(${id});closeModal();renderIdeas();">${favorites.includes(id) ? '❤️ В избранном' : '🤍 В избранное'}</button>
+    </div>
+  `);
+  addClass('modal', 'show');
+}
+
+/* ========== ДОБАВИТЬ ИДЕЮ ========== */
+function addIdea() {
+  const name = $('addName').value.trim();
+  const desc = $('addDesc').value.trim();
+  const budget = $('addBudget').value;
+  const mood = $('addMood').value;
+  const weather = $('addWeather').value;
+  
+  if (!name || !desc) {
+    alert('Заполни название и описание');
+    return;
+  }
+  
+  const newIdea = {
+    id: Date.now(),
+    name,
+    desc,
+    budget,
+    mood,
+    weather,
+    emoji: '💡'
+  };
+  
+  customIdeas.push(newIdea);
+  saveAll();
+  
+  $('addName').value = '';
+  $('addDesc').value = '';
+  
+  alert('Идея добавлена!');
+  switchTab('ideas', document.querySelectorAll('.nav-item')[1]);
+}
+
+/* ========== МОДАЛКА ========== */
+function closeModal() {
+  const m = $('modal');
+  if (m) m.classList.remove('show');
+}
+
+/* ========== ЗАПУСК ========== */
+function initApp() {
+  updateStats();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>
